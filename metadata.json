@@ -1,0 +1,6 @@
+{
+  "name": "GESTUREVERSE",
+  "description": "Immersive 3D digital universe controlled in real time by webcam hand gestures, microphone audio frequencies, and device motion sensors with 100% local browser processing.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": []
+}

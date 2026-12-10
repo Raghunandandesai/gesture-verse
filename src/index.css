@@ -1,0 +1,128 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Oxanium', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --bg-canvas: #f4f6fb;
+    --bg-surface: rgba(255, 255, 255, 0.92);
+    --bg-surface-elevated: rgba(255, 255, 255, 0.97);
+    --border-hairline: rgba(15, 23, 42, 0.12);
+    --text-primary: #0b1020;
+    --text-secondary: #475569;
+  }
+
+  .dark {
+    --bg-canvas: #050510;
+    --bg-surface: rgba(8, 11, 36, 0.88);
+    --bg-surface-elevated: rgba(14, 18, 52, 0.94);
+    --border-hairline: rgba(0, 245, 255, 0.18);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Lab surfaces: solid/rgba fills without heavy backdrop-filter over WebGL */
+.lab-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+}
+
+.lab-panel-elevated {
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-hairline);
+}
+
+/* Subtle animated gradient border accent */
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-gradient-flow {
+  background-size: 200% 200%;
+  animation: gradient-shift 10s ease infinite;
+}
+
+/* Custom sleek range slider */
+input[type='range'].gv-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.25);
+  outline: none;
+}
+
+input[type='range'].gv-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #00f5ff;
+  border: 2px solid #050510;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type='range'].gv-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+/* Custom thin scrollbars inside dashboard drawers */
+.gv-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.gv-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.gv-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-gradient-flow {
+    animation: none;
+  }
+}
